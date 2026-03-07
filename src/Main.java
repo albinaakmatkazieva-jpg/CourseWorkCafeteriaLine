@@ -10,6 +10,8 @@ public class Main {
 
     public static void main(String[] args) {
 
+        timingExperiment();
+
         Scanner sc = new Scanner(System.in);
 
         System.out.println("Cafeteria Line Manager — type HELP for commands");
@@ -214,5 +216,36 @@ public class Main {
         double avg = (double) totalWait / servedCount;
 
         System.out.printf("Served count = %d, Avg wait = %.2f min.%n", servedCount, avg);
+    }
+
+    static void timingExperiment() {
+
+        int N = 10000;
+        long totalTime = 0;
+
+        System.out.println("Timing Experiment: Adding 10,000 students to queue");
+
+        for (int run = 1; run <= 5; run++) {
+
+            ArrayDeque<String> testQueue = new ArrayDeque<>();
+
+            long start = System.nanoTime();
+
+            for (int i = 0; i < N; i++) {
+                testQueue.addLast("Student" + i);
+            }
+
+            long end = System.nanoTime();
+
+            long time = end - start;
+
+            totalTime += time;
+
+            System.out.println("Run " + run + ": " + time + " ns");
+        }
+
+        long avg = totalTime / 5;
+
+        System.out.println("Average time: " + avg + " ns\n");
     }
 }
